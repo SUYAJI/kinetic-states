@@ -6,6 +6,8 @@ Kinetic States is a collection of ten browser-based interaction studies explorin
 
 [Explore the ten interaction studies](https://kinetic-states.vercel.app/).
 
+This repository is Series I. Series II, four material studies in Three.js, is live at https://kinetic-states-four-studies.vercel.app/. Its source is not published here.
+
 ## Studies
 
 - **Inertia:** pointer lag and approach.
