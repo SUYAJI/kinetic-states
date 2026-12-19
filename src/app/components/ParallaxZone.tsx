@@ -4,16 +4,16 @@ import { kineticImage } from "../imagery";
 
 export function ParallaxZone() {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  
+
   const smoothX = useSpring(x, { stiffness: 100, damping: 20, mass: 1 });
   const smoothY = useSpring(y, { stiffness: 100, damping: 20, mass: 1 });
 
   const bgX = useTransform(smoothX, (v) => v * -0.1);
   const bgY = useTransform(smoothY, (v) => v * -0.1);
-  
+
   const rotateX = useTransform(smoothY, (v) => v * -0.05);
   const rotateY = useTransform(smoothX, (v) => v * 0.05);
 
@@ -28,7 +28,7 @@ export function ParallaxZone() {
     const rect = containerRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    
+
     x.set(e.clientX - centerX);
     y.set(e.clientY - centerY);
   };
@@ -39,7 +39,7 @@ export function ParallaxZone() {
   };
 
   return (
-    <div 
+    <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -47,33 +47,36 @@ export function ParallaxZone() {
       style={{ perspective: 1000 }}
     >
       <div className="absolute top-0 left-0 p-6 flex flex-col pointer-events-none z-30">
-        <h3 className="text-[11px] font-mono text-white/90 uppercase tracking-[0.2em] mb-3">06: PARALLAX</h3>
+        <h3 className="text-[11px] font-mono text-white/90 uppercase tracking-[0.2em] mb-3">
+          06: PARALLAX
+        </h3>
         <p className="text-[10px] font-mono text-white/40 max-w-[240px] uppercase leading-relaxed tracking-wider">
-          Explores layered depth cues during navigation.
+          Layers shift at different speeds to give a sense of depth.
         </p>
       </div>
 
-      <motion.div 
+      <motion.div
         className="absolute inset-0 z-0 scale-[1.3] opacity-40"
         style={{ x: bgX, y: bgY, rotateX, rotateY }}
       >
-        <img 
-          src={kineticImage(1080)} alt=""
+        <img
+          src={kineticImage(1080)}
+          alt=""
           className="w-full h-full object-cover hue-rotate-180"
         />
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="absolute z-10 w-48 h-48 border border-white/20 rounded-full bg-white/5 backdrop-blur-sm"
         style={{ x: midX, y: midY }}
       >
         <motion.div
-           className="w-full h-full rounded-full border border-white/10"
-           style={{ x: fgX, y: fgY }}
+          className="w-full h-full rounded-full border border-white/10"
+          style={{ x: fgX, y: fgY }}
         />
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="relative z-20 font-mono text-5xl tracking-tighter font-black text-white mix-blend-difference pointer-events-none drop-shadow-2xl"
         style={{ x: fgX, y: fgY }}
       >

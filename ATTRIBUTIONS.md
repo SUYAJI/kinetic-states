@@ -1,1 +1,0 @@
-The original Figma Make export included components from [shadcn/ui](https://ui.shadcn.com/) under its [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md), and uses an [Unsplash](https://unsplash.com) image under the [Unsplash License](https://unsplash.com/license). The original export did not record photographer attribution.

@@ -17,7 +17,7 @@ export default function App() {
   const [hasFinePointer, setHasFinePointer] = useState(false);
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
-  
+
   const dotX = useSpring(cursorX, { stiffness: 1000, damping: 40, mass: 0.1 });
   const dotY = useSpring(cursorY, { stiffness: 1000, damping: 40, mass: 0.1 });
 
@@ -43,7 +43,11 @@ export default function App() {
 
   useEffect(() => {
     const handleImageError = (event: Event) => {
-      if (!(event.target instanceof HTMLImageElement) || event.target.dataset.fallbackApplied) return;
+      if (
+        !(event.target instanceof HTMLImageElement) ||
+        event.target.dataset.fallbackApplied
+      )
+        return;
       event.target.dataset.fallbackApplied = "true";
       event.target.src = "/kinetic-field.svg";
     };
@@ -52,15 +56,21 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-[#030303] text-white p-6 md:p-12 font-sans flex flex-col items-center relative ${hasFinePointer ? "custom-cursor-active" : ""}`}>
-      {hasFinePointer && !reduceMotion && <motion.div 
-        className="fixed top-0 left-0 w-[6px] h-[6px] bg-white rounded-full pointer-events-none z-[100] -ml-[3px] -mt-[3px] mix-blend-difference"
-        style={{ x: dotX, y: dotY }}
-      />}
-      {hasFinePointer && !reduceMotion && <motion.div 
-        className="fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full pointer-events-none z-[100] -ml-4 -mt-4 mix-blend-difference"
-        style={{ x: ringX, y: ringY }}
-      />}
+    <div
+      className={`min-h-screen bg-[#030303] text-white p-6 md:p-12 font-sans flex flex-col items-center relative ${hasFinePointer ? "custom-cursor-active" : ""}`}
+    >
+      {hasFinePointer && !reduceMotion && (
+        <motion.div
+          className="fixed top-0 left-0 w-[6px] h-[6px] bg-white rounded-full pointer-events-none z-[100] -ml-[3px] -mt-[3px] mix-blend-difference"
+          style={{ x: dotX, y: dotY }}
+        />
+      )}
+      {hasFinePointer && !reduceMotion && (
+        <motion.div
+          className="fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full pointer-events-none z-[100] -ml-4 -mt-4 mix-blend-difference"
+          style={{ x: ringX, y: ringY }}
+        />
+      )}
 
       <div className="max-w-7xl w-full flex-1 flex flex-col z-10 relative">
         <header className="mb-16 max-w-3xl mt-4">
@@ -68,20 +78,23 @@ export default function App() {
             Kinetic States
           </h1>
           <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white/80 mb-6">
-            Cursor Weight Interaction Study
+            Interaction studies, Series I
           </h2>
           <p className="text-[#888] text-[11px] leading-[1.8] tracking-widest uppercase font-mono max-w-2xl mb-4">
-            An exploratory collection examining how pointer inertia, magnetic attraction, and delayed hover activation can shape the feeling of stability and targeting in dense interface environments.
+            Ten small studies in how an interface can respond to the pointer
+            before you click anything, through lag, pull, push, stretch, delay,
+            and momentum.
           </p>
           <p className="text-[#888] text-[11px] leading-[1.8] tracking-widest uppercase font-mono max-w-2xl">
-            These interaction states explore how cursor physics can communicate intent, resistance, confirmation, and spatial structure before explicit interface feedback occurs.
+            Move slowly, move fast, hover, and scroll to see how each one
+            reacts. They work best with a mouse or trackpad.
           </p>
         </header>
-        
+
         <h3 className="text-xs font-mono text-white/60 uppercase tracking-[0.2em] mb-6 max-w-2xl">
-          Ten interaction states for examining intent signals in dense interface environments
+          The studies
         </h3>
-        
+
         <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr pb-8">
           <InertiaZone />
           <MagneticZone />

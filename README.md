@@ -1,53 +1,39 @@
 # Kinetic States
 
-Kinetic States is a collection of ten browser-based interaction studies exploring how cursor movement, inertia, attraction, delay, velocity, hover, selection, and scrolling can change the perceived behavior of an interface.
+Ten small interaction studies for the browser. In each one, an interface element responds to the pointer before you click anything: how fast you move, how close you get, how long you stay, or how you scroll.
 
-## Live demo
+[Live demo](https://kinetic-states.vercel.app/)
 
-[Explore the ten interaction studies](https://kinetic-states.vercel.app/).
+This is Series I. Series II, four material studies made with Three.js, is at [kinetic-states-four-studies.vercel.app](https://kinetic-states-four-studies.vercel.app/).
 
-This repository is Series I. Series II, four material studies in Three.js, is live at https://kinetic-states-four-studies.vercel.app/. Its source is not published here.
+## The studies
 
-## Studies
+- **Inertia** : trails behind the pointer and catches up as it slows down.
+- **Magnetic** : pulls toward the pointer as it gets close.
+- **Delay** : reacts only if the pointer stays on it.
+- **Repulsion** : pushes away from the pointer.
+- **Elastic** : stretches toward the pointer and springs back.
+- **Parallax** : layers shift at different speeds to give a sense of depth.
+- **Scroll Inertia** : momentum scrolling inside a small field.
+- **Selection Gravity** : the grid bends toward the pointer.
+- **Temporal Hover** : fills up while you hover and activates once it's full.
+- **Velocity Shift** : leans the way the pointer moves, further the faster it goes.
 
-- **Inertia:** pointer lag and approach.
-- **Magnetic:** proximity attraction.
-- **Delay:** sustained-presence activation.
-- **Repulsion:** negative force around an element.
-- **Elastic:** tension, stretch, and return.
-- **Parallax:** layered depth response.
-- **Scroll Inertia:** native momentum in a compact field.
-- **Selection Gravity:** proximity-driven field distortion.
-- **Temporal Hover:** dwell-based activation.
-- **Velocity Shift:** movement velocity as directional bias.
+Most of these are made for a mouse or trackpad. On touch screens the page scrolls normally, the controls work with a keyboard, and reduced-motion settings keep the movement to a minimum.
 
-## Interaction context
+## Built with
 
-Several studies investigate fine-pointer dynamics. Touch navigation remains normal, controls retain keyboard focus, and reduced-motion settings limit involuntary movement.
+React, TypeScript, Vite, and Motion, with Vitest and Playwright for tests.
 
-## Stack
+## Running it
 
-React, TypeScript, Vite, Motion, Vitest, and Playwright.
-
-## Accessibility and resilience
-
-The project includes keyboard focus states, touch-safe behavior, responsive layouts, reduced-motion handling, and a custom cursor limited to appropriate fine-pointer environments. It does not claim formal accessibility certification.
-
-## Development
-
-```bash
+```sh
 npm ci
 npm run dev
-npm run typecheck
-npm run build
-npm run check
-npm run test:e2e
 ```
 
-## Provenance
+`npm run check` runs the type check, unit tests, and build. `npm run test:e2e` runs the browser tests.
 
-Kinetic States began as a Figma Make prototype. The public version keeps the ten studies while removing unused exported UI code and tightening input, motion, and layout behavior.
+## Credits
 
-## Attribution
-
-See [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+The image is from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license).

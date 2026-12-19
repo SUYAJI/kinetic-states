@@ -10,7 +10,8 @@
     "test": "npm run test:unit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run test:unit && npm run build"
+    "check": "npm run typecheck && npm run test:unit && npm run build",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\""
   },
   "dependencies": {
     "motion": "12.23.24",
@@ -23,6 +24,7 @@
     "@types/react": "18.3.23",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "4.7.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "4.1.12",
     "typescript": "~5.8.3",
     "vite": "6.4.3",
