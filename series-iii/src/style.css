@@ -242,7 +242,8 @@ button {
   text-transform: uppercase;
   letter-spacing: -0.045em;
   line-height: 0.86;
-  font-size: clamp(54px, 10.6vw, 190px);
+  /* The letters are sized from the width they are given, so the last one always fits. */
+  container-type: inline-size;
   color: var(--ink);
   /* The pale wash keeps the darkest parts of the sheet from dropping letters into the background. */
   background:
@@ -255,6 +256,7 @@ button {
 
 .title span {
   display: block;
+  font-size: min(190px, 18.4cqw);
 }
 
 .tag {
@@ -480,10 +482,6 @@ button {
   .hero,
   .section-head {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .title {
-    font-size: clamp(54px, 17.5vw, 150px);
   }
 
   .study,
