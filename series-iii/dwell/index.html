@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030303" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23030303%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2710%27 fill=%27none%27 stroke=%27%23ecebe6%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27 fill=%27%23ecebe6%27/%3E%3C/svg%3E"
+    />
+    <title>Dwell · Kinetic States</title>
+    <meta
+      name="description"
+      content="Growth spreads from wherever you rest, faster the longer you stay. A click sends a pulse through it."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      document.documentElement.classList.add("js")
+    </script>
+  </head>
+  <body class="in-study">
+    <a class="skip" href="#panel">Skip to controls</a>
+    <!--bar-->
+    <main id="main">
+      <canvas
+        id="stage"
+        tabindex="0"
+        role="application"
+        aria-label="Dwell. A floor that grows outward from wherever you rest, harder the longer you stay."
+        aria-describedby="about"
+      ></canvas>
+      <p class="status" id="status" role="status">Loading</p>
+      <section class="panel" id="panel" aria-labelledby="name" tabindex="-1">
+        <div class="panel-head">
+          <span class="code">III.02</span>
+          <h1 id="name">Dwell</h1>
+          <button type="button" class="btn" id="info" aria-expanded="true" aria-controls="more">Hide</button>
+        </div>
+        <div class="panel-more" id="more">
+          <p id="about">
+            Rest in one place and the floor grows from that spot, harder the longer you stay. Click to send a pulse through it.
+          </p>
+          <details class="keys">
+            <summary>Keyboard</summary>
+            <ul>
+              <li><kbd>Arrow keys</kbd><span>Move, then stop to rest</span></li>
+              <li><kbd>Enter or Space</kbd><span>Send a pulse</span></li>
+              <li><kbd>1, 2</kbd><span>Change material</span></li>
+              <li><kbd>C</kbd><span>Clear the floor</span></li>
+            </ul>
+          </details>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-set="0" aria-pressed="true">Material 1</button>
+          <button type="button" class="btn" data-set="1" aria-pressed="false">Material 2</button>
+          <button type="button" class="btn" id="clear">Clear</button>
+          <button type="button" class="btn" id="pause" aria-pressed="false">Pause</button>
+        </div>
+      </section>
+      <div class="speed" aria-hidden="true"><div id="meter"></div></div>
+    </main>
+    <script type="module" src="/src/shell.js"></script>
+    <script type="module" src="/src/pieces/dwell.js"></script>
+  </body>
+</html>

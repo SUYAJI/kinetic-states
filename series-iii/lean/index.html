@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030303" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23030303%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2710%27 fill=%27none%27 stroke=%27%23ecebe6%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27 fill=%27%23ecebe6%27/%3E%3C/svg%3E"
+    />
+    <title>Lean · Kinetic States</title>
+    <meta
+      name="description"
+      content="A fluid floor. Slow movement drags it and it settles back. Fast movement turns it over to a second material."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      document.documentElement.classList.add("js")
+    </script>
+  </head>
+  <body class="in-study">
+    <a class="skip" href="#panel">Skip to controls</a>
+    <!--bar-->
+    <main id="main">
+      <canvas
+        id="stage"
+        tabindex="0"
+        role="application"
+        aria-label="Lean. A fluid floor that follows slow movement and turns over under fast movement."
+        aria-describedby="about"
+      ></canvas>
+      <p class="status" id="status" role="status">Loading</p>
+      <section class="panel" id="panel" aria-labelledby="name" tabindex="-1">
+        <div class="panel-head">
+          <span class="code">III.01</span>
+          <h1 id="name">Lean</h1>
+          <button type="button" class="btn" id="info" aria-expanded="true" aria-controls="more">Hide</button>
+        </div>
+        <div class="panel-more" id="more">
+          <p id="about">Move slowly and the floor leans after you, then settles. Move fast and it turns over to the material underneath.</p>
+          <details class="keys">
+            <summary>Keyboard</summary>
+            <ul>
+              <li><kbd>Arrow keys</kbd><span>Move across the floor</span></li>
+              <li><kbd>Shift + arrows</kbd><span>Move fast</span></li>
+              <li><kbd>1, 2</kbd><span>Change material</span></li>
+              <li><kbd>R</kbd><span>Turn the floor back</span></li>
+            </ul>
+          </details>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-set="0" aria-pressed="true">Material 1</button>
+          <button type="button" class="btn" data-set="1" aria-pressed="false">Material 2</button>
+          <button type="button" class="btn" id="back">Turn back</button>
+          <button type="button" class="btn" id="pause" aria-pressed="false">Pause</button>
+        </div>
+      </section>
+      <div class="speed" aria-hidden="true"><div id="meter"></div></div>
+    </main>
+    <script type="module" src="/src/shell.js"></script>
+    <script type="module" src="/src/pieces/lean.js"></script>
+  </body>
+</html>
