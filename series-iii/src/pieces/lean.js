@@ -564,9 +564,9 @@ function step(dt) {
   hand.fresh = false
 }
 
-function frame(now) {
-  const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000))
-  last = now
+let held = false
+
+function draw(dt) {
   step(dt)
   const u = mShow.uniforms
   u.uState.value = state.read.texture
@@ -578,10 +578,32 @@ function frame(now) {
   composer.render()
   meter.style.transform = `scaleX(${Math.min(1, speedShown / 2.4)})`
   meter.classList.toggle("is-fast", speedShown > 0.8)
+}
+
+function frame(now) {
+  if (held) return
+  const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000))
+  last = now
+  draw(dt)
   next(frame)
 }
 
-window.__lean = { toFloor, step, state: () => ({ speed: speedShown, set: setIndex }) }
+// For recording : stop the live loop, then advance one fixed step at a time with the pointer at a screen position.
+window.__lean = {
+  toFloor,
+  step,
+  state: () => ({ speed: speedShown, set: setIndex }),
+  pause() {
+    held = true
+  },
+  tick(x, y, has = true) {
+    if (has) onMove({ clientX: x, clientY: y })
+    else hand.has = false
+    hand.lastMove = performance.now()
+    mShow.uniforms.uFade.value = fadeTarget
+    draw(1 / 60)
+  },
+}
 useSet(0).then(() =>
   next((t) => {
     last = t
