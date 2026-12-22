@@ -1,12 +1,14 @@
 # Kinetic States
 
-Ten small interaction studies for the browser. In each one, an interface element responds to the pointer before you click anything: how fast you move, how close you get, how long you stay, or how you scroll.
+Interaction studies for the browser, in three series. Each study responds to one thing the pointer brings : how fast you move, how close you get, how long you stay, how hard you pull, or how you scroll.
 
-[Live demo](https://kinetic-states.vercel.app/)
+This repository holds all three series.
 
-This repository holds both series. Series I is the app at the root. Series II, four larger material studies made with Three.js, is in [`series-ii/`](series-ii) and runs at [kinetic-states-four-studies.vercel.app](https://kinetic-states-four-studies.vercel.app/).
+- **Series I**, ten small interaction studies, is the app at the root : [kinetic-states.vercel.app](https://kinetic-states.vercel.app/)
+- **Series II**, four material studies made with Three.js, is in [`series-ii/`](series-ii) : [kinetic-states.vercel.app/series-ii](https://kinetic-states.vercel.app/series-ii/)
+- **Series III**, five studies that each fill the screen, is in [`series-iii/`](series-iii) : [kinetic-states.vercel.app/series-iii](https://kinetic-states.vercel.app/series-iii/)
 
-## The studies
+## Series I
 
 - **Inertia** : trails behind the pointer and catches up as it slows down.
 - **Magnetic** : pulls toward the pointer as it gets close.
@@ -36,11 +38,35 @@ Four studies, each built on one thing the pointer brings :
 npx serve series-ii
 ```
 
+## Series III
+
+Five studies. Each one fills the screen and uses an outside library or resource where it has a real job to do.
+
+- **Lean** : speed. A fluid floor, simulated in WebGL shaders. Slow movement drags the surface and it settles back. Fast movement turns it over to a second material.
+- **Dwell** : time. A reaction-diffusion simulation grows across scanned rock and metal surfaces from wherever the pointer rests, faster the longer it stays. A click sends a pulse through it.
+- **Taut** : force. A pachinko board. Pulling the plunger sends three orbs through brass pins, with [Rapier](https://rapier.rs) handling the collisions. Every hit leaves paint, and an orb that lands on a large pin bursts.
+- **Gather** : nearness. A marbled sheet cut into shards with [d3-delaunay](https://github.com/d3/d3-delaunay). The shards drift and flock using [Yuka](https://mugen87.github.io/yuka/) steering, and return to their places near the pointer.
+- **Glide** : momentum. Slats of marbled glass thrown with a scroll, swipe or drag. A hard throw flips them over to another sheet.
+
+Every study works with a mouse, a finger or the keyboard, has a Pause button, and stops moving by itself when the system asks for reduced motion.
+
+```sh
+cd series-iii
+npm ci
+npm run dev
+```
+
+`npm run build` writes the static site to `series-iii/dist`.
+
+The deployed site holds all three series. `npm run build:site` at the root builds Series I, then adds Series II and Series III under `/series-ii/` and `/series-iii/`.
+
 ## Built with
 
 Series I : React, TypeScript, Vite, and Motion, with Vitest and Playwright for tests.
 
 Series II : Three.js, TypeScript, and Vite, with custom shaders and fixed-step simulations.
+
+Series III : Three.js and Vite, with Rapier, Yuka and d3-delaunay.
 
 ## Running Series I
 
@@ -53,4 +79,4 @@ npm run dev
 
 ## Credits
 
-The image is from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license).
+The marbled images are from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license). The scanned surfaces and the studio lighting image in Series III are from [Poly Haven](https://polyhaven.com), released under CC0.

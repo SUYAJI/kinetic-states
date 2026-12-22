@@ -11,7 +11,8 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run test:unit && npm run build",
-    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\""
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\"",
+    "build:site": "vite build && node scripts/build-site.mjs"
   },
   "dependencies": {
     "motion": "12.23.24",
