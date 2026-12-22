@@ -244,7 +244,10 @@ button {
   line-height: 0.86;
   font-size: clamp(54px, 10.6vw, 190px);
   color: var(--ink);
-  background: url("/m/sheets/p0.jpg") center / cover;
+  /* The pale wash keeps the darkest parts of the sheet from dropping letters into the background. */
+  background:
+    linear-gradient(rgba(236, 235, 230, 0.3), rgba(236, 235, 230, 0.3)),
+    url("/m/sheets/p0.jpg") center / cover;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

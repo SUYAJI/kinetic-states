@@ -39,7 +39,10 @@ export default defineConfig({
     wasm(),
     {
       name: "shared-bar",
-      transformIndexHtml: { order: "pre", handler: (html, ctx) => html.replace("<!--bar-->", bar(ctx.path)).replace(internal, `href="${base}`) },
+      transformIndexHtml: {
+        order: "pre",
+        handler: (html, ctx) => html.replace("<!--bar-->", bar(ctx.path)).replace(internal, `href="${base}`),
+      },
     },
   ],
   build: {
